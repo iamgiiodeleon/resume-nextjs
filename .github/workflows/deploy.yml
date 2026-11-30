@@ -25,7 +25,7 @@ jobs:
           git checkout -B gh-pages
           # Remove everything except .git and the build output (out/)
           find . -maxdepth 1 -mindepth 1 ! -name '.git' ! -name 'out' -exec rm -rf {} +
-          cp -r out/* .
+          cp -r out/* out/.[!.]* .
           rm -rf out
           git add -A .
           git commit -m "Deploy to GitHub Pages" || true
