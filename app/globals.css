@@ -48,7 +48,7 @@ a:hover {
 .scene {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1; /* behind content: .resume (z 2) is its own stacking context */
   overflow: hidden;
 }
 
