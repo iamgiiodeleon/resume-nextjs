@@ -122,8 +122,8 @@ export default function ResumePage() {
         <div className="contact reveal d3">
           <span>Biñan, Laguna, Philippines</span>
           <a href="mailto:giiodeleon@gmail.com">giiodeleon@gmail.com</a>
-          <a href="https://github.com/giiodeleon" target="_blank" rel="noreferrer">
-            github.com/giiodeleon
+          <a href="https://github.com/iamgiiodeleon" target="_blank" rel="noreferrer">
+            github.com/iamgiiodeleon
           </a>
         </div>
       </header>
@@ -184,8 +184,8 @@ export default function ResumePage() {
         <h2>Contact</h2>
         <div className="contact-links">
           <a href="mailto:giiodeleon@gmail.com">giiodeleon@gmail.com</a>
-          <a href="https://github.com/giiodeleon" target="_blank" rel="noreferrer">
-            github.com/giiodeleon
+          <a href="https://github.com/iamgiiodeleon" target="_blank" rel="noreferrer">
+            github.com/iamgiiodeleon
           </a>
         </div>
       </section>
