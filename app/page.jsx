@@ -1,3 +1,8 @@
+"use client";
+
+import { useEffect } from 'react';
+import PixelScene from './scene';
+
 const technical = [
   'Website support and maintenance (WordPress, Shopify, Webflow, Wix, Squarespace, headless)',
   'WordPress development (Elementor, WooCommerce)',
@@ -61,13 +66,60 @@ const experience = [
   }
 ];
 
+const skillGroups = [
+  { title: 'Technical', items: technical },
+  { title: 'SEO and Analytics', items: seo },
+  { title: 'Management and Admin', items: management },
+  { title: 'Personal', items: personal }
+];
+
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+}
+
 export default function ResumePage() {
+  useReveal();
   return (
     <main className="resume">
-      <header>
-        <h1 className="name">Giovanni Glenn de Leon</h1>
-        <div className="title">Website Support Developer</div>
-        <div className="contact">
+      <PixelScene />
+      <div className="scanlines" aria-hidden="true" />
+
+      <nav className="top-nav">
+        <a href="#top" className="brand" aria-label="Back to top">
+          GL
+        </a>
+        <div className="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <header id="top" className="hero">
+        <svg className="coin" viewBox="0 0 8 8" aria-hidden="true">
+          <path d="M2,0 H6 V1 H7 V2 H8 V6 H1 V7 H2 V8 H6 V7 H1 V2 H2 Z" fill="#ffd23f" />
+          <rect x="3" y="3" width="2" height="2" fill="#8a6d00" />
+        </svg>
+        <h1 className="name reveal d1">Giovanni Glenn de Leon</h1>
+        <div className="title reveal d2">Website Support Developer</div>
+        <div className="contact reveal d3">
           <span>Biñan, Laguna, Philippines</span>
           <a href="mailto:giiodeleon@gmail.com">giiodeleon@gmail.com</a>
           <a href="https://github.com/giiodeleon" target="_blank" rel="noreferrer">
@@ -76,7 +128,7 @@ export default function ResumePage() {
         </div>
       </header>
 
-      <section>
+      <section id="about" className="section reveal">
         <h2>Summary</h2>
         <p className="summary">
           Experienced website support developer looking to grow with a team that values hard work
@@ -86,71 +138,61 @@ export default function ResumePage() {
         </p>
       </section>
 
-      <section>
+      <section id="skills" className="section reveal">
         <h2>Skills</h2>
-        <div className="skills-group">
-          <h3>Technical</h3>
-          <div className="chips">
-            {technical.map((skill) => (
-              <span key={skill} className="chip">
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="skills-group">
-          <h3>SEO and Analytics</h3>
-          <div className="chips">
-            {seo.map((skill) => (
-              <span key={skill} className="chip">
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="skills-group">
-          <h3>Management and Admin</h3>
-          <div className="chips">
-            {management.map((skill) => (
-              <span key={skill} className="chip">
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="skills-group">
-          <h3>Personal</h3>
-          <div className="chips">
-            {personal.map((skill) => (
-              <span key={skill} className="chip">
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <h2>Experience</h2>
-        {experience.map((job) => (
-          <div key={job.role + job.dates} className="job">
-            <div>
-              <h3>{job.role}</h3>
-              {job.company && <p className="company">{job.company}</p>}
-              <p className="desc">{job.desc}</p>
+        <div className="skills-grid">
+          {skillGroups.map((group) => (
+            <div key={group.title} className="skills-group">
+              <h3>{group.title}</h3>
+              <div className="chips">
+                {group.items.map((skill) => (
+                  <span key={skill} className="chip">
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
-            <span className="dates">{job.dates}</span>
-          </div>
-        ))}
+          ))}
+        </div>
       </section>
 
-      <section>
+      <section id="experience" className="section reveal">
+        <h2>Experience</h2>
+        <div className="timeline">
+          {experience.map((job) => (
+            <div key={job.role + job.dates} className="job">
+              <div className="job-main">
+                <h3>{job.role}</h3>
+                {job.company && <p className="company">{job.company}</p>}
+                <p className="desc">{job.desc}</p>
+              </div>
+              <span className="dates">{job.dates}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="education" className="section reveal">
         <h2>Education</h2>
         <div className="education">
           <h3>Bachelor of Arts in Political Science (4th Year)</h3>
           <p>University of Perpetual Help System Laguna, Sto. Niño, Biñan City, Laguna</p>
         </div>
       </section>
+
+      <section id="contact" className="section contact-section reveal">
+        <h2>Contact</h2>
+        <div className="contact-links">
+          <a href="mailto:giiodeleon@gmail.com">giiodeleon@gmail.com</a>
+          <a href="https://github.com/giiodeleon" target="_blank" rel="noreferrer">
+            github.com/giiodeleon
+          </a>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <span>© {new Date().getFullYear()} Giovanni Glenn de Leon</span>
+      </footer>
     </main>
   );
 }
